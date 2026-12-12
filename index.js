@@ -1,5 +1,7 @@
 const express = require('express');
 const crypto = require("crypto");
+const slotsRoutes = require('./src/routes/slots.routes'); // AJOUT
+const errorHandler = require('./src/middlewares/error.middleware'); // AJOUT
 const app = express();
 app.use(express.json());
 const port = process.env.PORT || 3000;
@@ -87,10 +89,13 @@ function login(req, res) {
 // Routes
 app.post("/register", register);
 app.post("/login", login);
+app.use("/slots", authenticate, slotsRoutes); // AJOUT
 
 app.use((req, res) => {
     res.status(404).json({ error: "Route introuvable." });
 });
+
+app.use(errorHandler); // AJOUT
 
 app.listen(port, () => {   
   console.log(`Server running at http://localhost:${port}`); 
